@@ -2,6 +2,18 @@
 
 **SQL · Python** · 1,000 synthetic records
 
+## Dataset source and provenance
+
+- **Source:** Original AI-assisted synthetic dataset generated specifically for this portfolio. No Kaggle, company, government, or other external dataset was downloaded or used.
+- **Exact dataset:** [View the original CSV used in this analysis](https://github.com/radumrotariu/sql-analytics-portfolio/blob/a004d273ace9c739818a0e38afd699ccc7d5e5cf/projects/06-inventory-risk/data.csv) (immutable GitHub commit link); [current repository CSV](data.csv).
+- **Generation code:** [Exact dataset-generation block in `generate_data.py`](https://github.com/radumrotariu/sql-analytics-portfolio/blob/a004d273ace9c739818a0e38afd699ccc7d5e5cf/generate_data.py#L52-L54) (fixed NumPy random seed `42`; pandas CSV export).
+- **Records:** 1,000 data rows, excluding the header.
+- **Simulated coverage:** Undated synthetic snapshot; no real collection period.
+- **How the data was generated:** Simulated SKU/warehouse stock snapshots from gamma-distributed demand, fixed sampled lead times, stochastic demand variability, on-hand inventory and lognormal unit costs.
+- **CSV SHA-256 (original published file):** `2b398e62cd4410ecdb06c68dda93f5d56bc644ccb206002d3bea948b89a68846`.
+
+To regenerate synthetic inputs, run `python generate_data.py` from the repository root after installing the requirements. The immutable CSV link above identifies the exact version used for published results. The dataset represents fictional records, not real-world observations.
+
 ## Business question
 
 Which SKUs and warehouses should be reviewed for potential replenishment?
