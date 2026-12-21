@@ -1,0 +1,28 @@
+{
+  "project": "Customer cohort retention",
+  "question": "What fraction of each observed first-purchase cohort buys again in subsequent calendar months?",
+  "source_rows": 541909,
+  "snapshot_rows": 2650,
+  "columns": [
+    "customer_id",
+    "month",
+    "purchase_invoices",
+    "sales_gbp"
+  ],
+  "preparation": "Positive noncanceled purchases with known customer IDs; every fifth sorted anonymous customer ID; aggregate purchases into observed customer-month rows. First observed month defines the cohort.",
+  "limitations": "Sample is systematic, not guaranteed representative. First observed purchase may not be first lifetime purchase. December 2011 is partial and excluded from cohort retention. Missing months are no recorded positive purchase.",
+  "sources": [
+    {
+      "filename": "retail.zip",
+      "title": "Online Retail",
+      "dataset_page": "https://archive.ics.uci.edu/dataset/352/online%2Bretail",
+      "download_url": "https://archive.ics.uci.edu/static/public/352/online+retail.zip",
+      "citation": "Chen, D. (2015). Online Retail. UCI. https://doi.org/10.24432/C5BW33",
+      "archive_member": "Online Retail.xlsx",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "sha256": "f5385cbb54bbebf7196389109c6b0621faab0c304e3702548165e71c84aede8b",
+      "retrieved": "2026-12-21"
+    }
+  ],
+  "snapshot_sha256": "8a2c4c0f60503b686066b44abef4922a836a0d11a96244851dbff205b1720fe4"
+}

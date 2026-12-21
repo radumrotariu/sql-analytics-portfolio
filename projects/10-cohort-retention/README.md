@@ -1,67 +1,49 @@
-# Subscription cohort retention
+# Customer cohort retention
 
-**SQL · Python** · 10,803 synthetic records
+What fraction of each observed first-purchase cohort buys again in subsequent calendar months?
 
-## Dataset source and provenance
+![Analysis preview](dashboard.png)
 
-- **Source:** Original AI-assisted synthetic dataset generated specifically for this portfolio. No Kaggle, company, government, or other external dataset was downloaded or used.
-- **Exact dataset:** [View the original CSV used in this analysis](https://github.com/radumrotariu/sql-analytics-portfolio/blob/a004d273ace9c739818a0e38afd699ccc7d5e5cf/projects/10-cohort-retention/data.csv) (immutable GitHub commit link); [current repository CSV](data.csv).
-- **Generation code:** [Exact dataset-generation block in `generate_data.py`](https://github.com/radumrotariu/sql-analytics-portfolio/blob/a004d273ace9c739818a0e38afd699ccc7d5e5cf/generate_data.py#L83-L90) (fixed NumPy random seed `42`; pandas CSV export).
-- **Records:** 10,803 data rows, excluding the header.
-- **Simulated coverage:** cohort_month: 2024-01 to 2025-12; activity_month: 2024-01 to 2025-12
-- **How the data was generated:** Simulated 75 fictional new subscriptions per signup month; sequential monthly activity was drawn using a retention probability that varies with tenure, and monthly revenue was randomly sampled until the observation cutoff.
-- **CSV SHA-256 (original published file):** `a13cf1b8ac30ac4e942795b37efb3ffb2ff1c95344c0a88d670221d937ef0a5c`.
+## Dataset and provenance
 
-To regenerate synthetic inputs, run `python generate_data.py` from the repository root after installing the requirements. The immutable CSV link above identifies the exact version used for published results. The dataset represents fictional records, not real-world observations.
+- **Online Retail** — [original dataset page](https://archive.ics.uci.edu/dataset/352/online%2Bretail) · [exact downloaded file](https://archive.ics.uci.edu/static/public/352/online+retail.zip)
+  - Citation: Chen, D. (2015). Online Retail. UCI. https://doi.org/10.24432/C5BW33
+  - License: [source terms](https://creativecommons.org/licenses/by/4.0/)
+  - File used: `Online Retail.xlsx` (downloaded 2026-12-21).
 
-## Business question
+**Analysis snapshot:** [data.csv](data.csv) contains 2,650 records derived from the downloaded source. The extraction, file hashes and exact dataset references are in [source.json](source.json).
 
-How rapidly do signup cohorts lose active members after acquisition?
+Positive noncanceled purchases with known customer IDs; every fifth sorted anonymous customer ID; aggregate purchases into observed customer-month rows. First observed month defines the cohort.
 
-![Dashboard preview](dashboard.png)
+## Method
 
-## Approach
+Find the first observed purchase month for each customer; build a recursive cohort-age calendar, left join activity counts, fill eligible missing activity with zero, and calculate pooled retention using eligible cohort sizes. Exclude the partial final month.
 
-Build cohort sizes and month-age counts via recursive SQL age scaffold, CTEs and left join; explicitly suppress months beyond the observation cutoff. Cross-check all eligible cells with a pandas cohort matrix.
+## Findings
 
-## Finding
-
-1,800 subscribers across 24 cohorts. Weighted month-three retention is 58.3% for cohorts old enough to observe it.
-
-## Recommended next step
-
-Investigate the steepest early retention declines; test onboarding changes and compare mature signup cohorts.
-
-## Reproducible deliverables
-
-- [Input dataset](data.csv) · generated with a fixed seed by [generate_data.py](../../generate_data.py).
-- [Python analysis](analysis.py) · load, validate, analyze and export chart.
-- [SQL queries](queries.sql) · runnable in SQLite with the CSV loaded as `facts`.
-- [Query results and model outputs](outputs/).
-
-From the repository root:
-
-```bash
-pip install -r requirements.txt
-python projects/10-cohort-retention/analysis.py
-```
-
-## Data dictionary
-
-**Grain & time coverage:** One active customer-month; Jan 2024–Dec 2025.
-
-| Field | Definition |
-|---|---|
-| `customer_id` | Synthetic customer identifier; not personal data |
-| `cohort_month` | Signup month YYYY-MM |
-| `activity_month` | Observed active month YYYY-MM |
-| `month_age` | Integer months since signup |
-| `revenue` | Net or attributed revenue (USD) |
+- The systematic sample contains 861 customers observed through November 2011.
+- Pooled one-month retention was 23.6%, using only cohorts with a full month of follow-up.
+- At month three, pooled retention was 25.8%; this is repeat purchase in that month, not survival or cumulative retention.
 
 ## Limitations
 
-Subscription activity is generated as consecutive months; actual reactivation and billing gaps would require a distinct definition. All observations are synthetic and are not real company results.
+Sample is systematic, not guaranteed representative. First observed purchase may not be first lifetime purchase. December 2011 is partial and excluded from cohort retention. Missing months are no recorded positive purchase.
 
-## Reproducibility
+## Next steps
 
-This case study was produced with AI assistance as a portfolio learning project. The Python and SQLite analyses were executed and the resulting charts are generated, not manually invented.
+Compare cohorts with similar follow-up lengths and examine repeat buying alongside spend. Validate conclusions on the full customer base before business use.
+
+## Reproduce
+
+Run from the repository root:
+
+```bash
+python -m pip install -r requirements.txt
+python projects/10-cohort-retention/analysis.py
+```
+
+The script writes result tables in [outputs/](outputs/) and recreates the preview. It runs offline using the committed source-derived snapshot.
+
+The SQL is in [queries.sql](queries.sql). `analysis.py` imports the CSV into an in-memory SQLite table named `facts`, then runs each named query and exports the results.
+
+To retrieve the original external files and rebuild the snapshot separately, see [the repository instructions](../../README.md#refresh-the-source-data).

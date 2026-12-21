@@ -1,6 +1,0 @@
-channel,sessions,views,carts,checkouts,purchases,conversion_pct,view_to_cart_pct,checkout_to_purchase_pct
-Email,1300,1033,488,358,241,18.54,47.24,67.32
-Social,1251,779,385,281,209,16.71,49.42,74.38
-Direct,1314,877,425,298,193,14.69,48.46,64.77
-Paid search,1313,806,381,274,189,14.39,47.27,68.98
-Organic,1322,819,386,276,187,14.15,47.13,67.75

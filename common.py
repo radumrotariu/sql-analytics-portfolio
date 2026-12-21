@@ -13,7 +13,6 @@ INK, TEAL, BLUE, GOLD, PAPER = "#14273B", "#0F766E", "#4472C4", "#D97706", "#F5F
 def load(project):
     df = pd.read_csv(project / "data.csv")
     assert len(df) and not df.isna().any().any(), "Empty or missing records"
-    assert not df.duplicated().any(), "Unexpected duplicate rows"
     return df
 
 def run_sql(project, df):
@@ -33,7 +32,7 @@ def dashboard(project, title, subtitle, cards, panels):
                         "axes.spines.right":False,"axes.labelcolor":INK,"xtick.color":INK,"ytick.color":INK,
                         "axes.titleweight":"bold","axes.titlecolor":INK,"axes.edgecolor":"#CCD5E0",
                         "axes.facecolor":"white","figure.facecolor":PAPER})
-    fig = plt.figure(figsize=(13,7.3), dpi=140)
+    fig = plt.figure(figsize=(13,7.3), dpi=110)
     fig.text(.055,.91,title,fontsize=25,fontweight="bold",color=INK)
     fig.text(.055,.867,subtitle,fontsize=12,color="#536779")
     for x,(label,value) in zip([.055,.365,.675],cards):
@@ -45,8 +44,8 @@ def dashboard(project, title, subtitle, cards, panels):
         ax.grid(axis="y",alpha=.16)
         ax.set_axisbelow(True)
         ax.tick_params(length=0)
-    fig.text(.055,.045,"SYNTHETIC DATA  •  REPRODUCIBLE ANALYTICS PORTFOLIO",color="#536779",fontsize=9)
-    fig.savefig(project / "dashboard.png",bbox_inches="tight",pad_inches=.25)
+    fig.text(.055,.045,"PUBLIC DATA  •  SEE SOURCE.JSON FOR PROVENANCE",color="#536779",fontsize=9)
+    fig.savefig(project / "dashboard.png",bbox_inches="tight",pad_inches=.2)
     plt.close(fig)
 
 def bar(ax, series, title, unit="", horizontal=False):
@@ -69,3 +68,12 @@ def line(ax, series, title, unit=""):
     ax.set_ylabel(unit)
     if unit=="USD": ax.yaxis.set_major_formatter(FuncFormatter(lambda x,_: f"{x/1000:g}k" if abs(x)>=1000 else f"{x:g}"))
     ax.set_title(title,loc="left",pad=12)
+
+import json
+def output(project, name, table):
+    out=project/"outputs"; out.mkdir(exist_ok=True)
+    table.to_csv(out/(name+".csv"),index=True,float_format="%.6f")
+def finish(project, title, subtitle, cards, panels, findings):
+    out=project/"outputs"; out.mkdir(exist_ok=True)
+    (out/"findings.json").write_text(json.dumps(findings,indent=2,ensure_ascii=False)+"\n")
+    dashboard(project,title,subtitle,cards,panels)

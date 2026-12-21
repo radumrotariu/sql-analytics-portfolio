@@ -1,0 +1,31 @@
+{
+  "project": "E-commerce session conversion",
+  "question": "Which observable session groups have higher or lower purchase conversion?",
+  "source_rows": 12330,
+  "snapshot_rows": 179,
+  "columns": [
+    "month",
+    "visitor_type",
+    "weekend",
+    "page_band",
+    "sessions",
+    "purchases",
+    "bounce_sum"
+  ],
+  "preparation": "Group all sessions by month, visitor type, weekend flag and product-page count band; preserve session counts, purchase outcomes and bounce-rate sums for weighted aggregation.",
+  "limitations": "No event sequence or revenue amount; page counts and conversion occur in the same session, so descriptive only.",
+  "sources": [
+    {
+      "filename": "shoppers.zip",
+      "title": "Online Shoppers Purchasing Intention",
+      "dataset_page": "https://archive.ics.uci.edu/dataset/468/online%2Bshoppers%2Bpurchasing%2Bintention%2Bdataset",
+      "download_url": "https://archive.ics.uci.edu/static/public/468/online+shoppers+purchasing+intention+dataset.zip",
+      "citation": "Sakar, C. & Kastro, Y. (2018). UCI. https://doi.org/10.24432/C5F88Q",
+      "archive_member": "online_shoppers_intention.csv",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "sha256": "2972e6184d3ad7beaaa831d9fc2b059dc3ee29df69d1ec593c466a5cd8485d14",
+      "retrieved": "2026-12-21"
+    }
+  ],
+  "snapshot_sha256": "66d3ca42bf3612e08980ac250024d6e8619c8b3249ec46aa67975112e7a7ed12"
+}

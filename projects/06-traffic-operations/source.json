@@ -1,0 +1,29 @@
+{
+  "project": "Interstate traffic patterns",
+  "question": "When is westbound I-94 traffic typically highest, and how does the weekday hourly profile differ from weekends?",
+  "source_rows": 48204,
+  "snapshot_rows": 1512,
+  "columns": [
+    "month",
+    "weekday",
+    "hour",
+    "observed_hours",
+    "vehicle_sum"
+  ],
+  "preparation": "Average traffic volume for duplicate weather-linked timestamps; restrict to 2018; aggregate by month, weekday and hour, retaining observed-hour counts and vehicle sums.",
+  "limitations": "2018 records end in September; missing hours are not zero; one measurement station, not the whole highway network.",
+  "sources": [
+    {
+      "filename": "traffic.zip",
+      "title": "Metro Interstate Traffic Volume",
+      "dataset_page": "https://archive.ics.uci.edu/dataset/492/metro%2Binterstate%2Btraffic%2Bvolume",
+      "download_url": "https://archive.ics.uci.edu/static/public/492/metro+interstate+traffic+volume.zip",
+      "citation": "Hogue, J. (2019). Metro Interstate Traffic Volume. UCI. https://doi.org/10.24432/C5X60B",
+      "archive_member": "Metro_Interstate_Traffic_Volume.csv.gz",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "sha256": "b99aeabcbd6cc86f642da3a79d90883425798f58abd3b3302da2fa19dda73768",
+      "retrieved": "2026-12-21"
+    }
+  ],
+  "snapshot_sha256": "baa91d47b97dc9d5beda3d3f30d6e4c058581980675aa39775ed6058733194af"
+}

@@ -1,55 +1,39 @@
-# SQL Analytics Portfolio
+# SQL analytics portfolio
 
-3 original, reproducible case studies using synthetic data. Each project presents a business question, a documented method, tested outputs and an actionable interpretation.
+SQLite, common table expressions, joins, window functions, denominator checks and cohort analysis.
 
-**Core skills:** SQLite, CTEs, conditional aggregation, window functions, LAG, recursive CTE scaffolding, joins and cross-checks.
+## Projects
 
-> AI-assisted learning portfolio. The cases use fictional businesses and data and do not represent real client engagements.
+| Case study | Analysis | Original dataset |
+| --- | --- | --- |
+| [E-commerce session conversion](projects/03-ecommerce-conversion/) | CTEs, grouped rates, LAG and DENSE_RANK | [Online Shoppers Purchasing Intention](https://archive.ics.uci.edu/dataset/468/online%2Bshoppers%2Bpurchasing%2Bintention%2Bdataset) ([download](https://archive.ics.uci.edu/static/public/468/online+shoppers+purchasing+intention+dataset.zip)) |
+| [Interstate traffic patterns](projects/06-traffic-operations/) | Weighted traffic profiles, CTEs and window functions | [Metro Interstate Traffic Volume](https://archive.ics.uci.edu/dataset/492/metro%2Binterstate%2Btraffic%2Bvolume) ([download](https://archive.ics.uci.edu/static/public/492/metro+interstate+traffic+volume.zip)) |
+| [Customer cohort retention](projects/10-cohort-retention/) | Recursive CTEs, cohort joins and retention denominators | [Online Retail](https://archive.ics.uci.edu/dataset/352/online%2Bretail) ([download](https://archive.ics.uci.edu/static/public/352/online+retail.zip)) |
 
-## Case studies
+Each project includes an actual downloaded, source-derived dataset snapshot, its publisher link and direct download, a source manifest with SHA-256 checksums, analysis code, results and a chart preview. Snapshots are filtered or aggregated where appropriate; original full-size archives remain on their publishers' websites.
 
-| Project | Example finding |
-|---|---|
-| [E-commerce conversion funnel](projects/03-ecommerce-funnel/) | Overall purchase conversion is 15.7%; mobile is lowest at 12.6%. View-to-cart conversion is 47.9%. |
-| [Inventory replenishment risk](projects/06-inventory-risk/) | 403 of 1,000 SKUs are below the modeled reorder point; West has the highest at-risk share (42.9%). The gap at unit cost is $1.33M. |
-| [Subscription cohort retention](projects/10-cohort-retention/) | 1,800 subscribers across 24 cohorts. Weighted month-three retention is 58.3% for cohorts old enough to observe it. |
-
-### [E-commerce conversion funnel](projects/03-ecommerce-funnel/)
-
-[![Dashboard preview](projects/03-ecommerce-funnel/dashboard.png)](projects/03-ecommerce-funnel/)
-
-### [Inventory replenishment risk](projects/06-inventory-risk/)
-
-[![Dashboard preview](projects/06-inventory-risk/dashboard.png)](projects/06-inventory-risk/)
-
-### [Subscription cohort retention](projects/10-cohort-retention/)
-
-[![Dashboard preview](projects/10-cohort-retention/dashboard.png)](projects/10-cohort-retention/)
-
-## Exact dataset sources
-
-All case studies use original, AI-assisted synthetic datasets produced with the repository's [seeded generator](https://github.com/radumrotariu/sql-analytics-portfolio/blob/a004d273ace9c739818a0e38afd699ccc7d5e5cf/generate_data.py), not third-party data. The links below point to the immutable original CSVs used to compute the published results.
-
-| Project | Exact dataset | Exact source code | Records |
-|---|---|---|---:|
-| [E-commerce conversion funnel](projects/03-ecommerce-funnel/) | [Exact CSV](https://github.com/radumrotariu/sql-analytics-portfolio/blob/a004d273ace9c739818a0e38afd699ccc7d5e5cf/projects/03-ecommerce-funnel/data.csv) | [Generator code](https://github.com/radumrotariu/sql-analytics-portfolio/blob/a004d273ace9c739818a0e38afd699ccc7d5e5cf/generate_data.py#L33-L37) | 6,500 |
-| [Inventory replenishment risk](projects/06-inventory-risk/) | [Exact CSV](https://github.com/radumrotariu/sql-analytics-portfolio/blob/a004d273ace9c739818a0e38afd699ccc7d5e5cf/projects/06-inventory-risk/data.csv) | [Generator code](https://github.com/radumrotariu/sql-analytics-portfolio/blob/a004d273ace9c739818a0e38afd699ccc7d5e5cf/generate_data.py#L52-L54) | 1,000 |
-| [Subscription cohort retention](projects/10-cohort-retention/) | [Exact CSV](https://github.com/radumrotariu/sql-analytics-portfolio/blob/a004d273ace9c739818a0e38afd699ccc7d5e5cf/projects/10-cohort-retention/data.csv) | [Generator code](https://github.com/radumrotariu/sql-analytics-portfolio/blob/a004d273ace9c739818a0e38afd699ccc7d5e5cf/generate_data.py#L83-L90) | 10,803 |
-
-Each project README contains full provenance, generation assumptions, simulated coverage, the original CSV checksum, and BI-specific input links where applicable.
-
-## Reproduce the results
+## Run the analyses
 
 ```bash
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 python run_all.py
 python validate.py
 ```
 
-All Python and SQL checks were run locally before publication. Supporting Python and SQL source is included to reproduce the case-study results. Data generation is seeded and limited to the projects in this repository.
+The analysis runs against committed snapshots without requiring access to the original websites. The scripts and comments explain calculations, model evaluation and assumptions.
 
-## Other skill portfolios
+## Refresh the source data
 
-[Power BI](https://github.com/radumrotariu/power-bi-portfolio) · [Tableau](https://github.com/radumrotariu/tableau-portfolio) · [Python](https://github.com/radumrotariu/python-analytics-portfolio)
+```bash
+python prepare_data.py
+```
 
-Each project README explains assumptions, data grain, KPI calculations, limitations and the next steps needed before applying the analysis to actual operations.
+This downloads original files from the exact URLs recorded in each project's `source.json`, checks the retrieved bytes against the original SHA-256, and writes newly constructed snapshots to `rebuilt/projects/` rather than modifying the committed data. Internet access is required. A live source (notably the World Bank indicators) may have been revised; any difference should be reviewed rather than overwritten silently.
+
+Dataset rights belong to the cited publishers. The original source terms are linked in every project.
+
+## Other portfolios
+
+- [Power BI portfolio](https://github.com/radumrotariu/power-bi-portfolio)
+- [Tableau portfolio](https://github.com/radumrotariu/tableau-portfolio)
+- [Python analytics portfolio](https://github.com/radumrotariu/python-analytics-portfolio)
