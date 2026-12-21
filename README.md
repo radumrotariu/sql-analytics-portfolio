@@ -26,6 +26,18 @@
 
 [![Dashboard preview](projects/10-cohort-retention/dashboard.png)](projects/10-cohort-retention/)
 
+## Exact dataset sources
+
+All case studies use original, AI-assisted synthetic datasets produced with the repository's [seeded generator](https://github.com/radumrotariu/sql-analytics-portfolio/blob/a004d273ace9c739818a0e38afd699ccc7d5e5cf/generate_data.py), not third-party data. The links below point to the immutable original CSVs used to compute the published results.
+
+| Project | Exact dataset | Exact source code | Records |
+|---|---|---|---:|
+| [E-commerce conversion funnel](projects/03-ecommerce-funnel/) | [Exact CSV](https://github.com/radumrotariu/sql-analytics-portfolio/blob/a004d273ace9c739818a0e38afd699ccc7d5e5cf/projects/03-ecommerce-funnel/data.csv) | [Generator code](https://github.com/radumrotariu/sql-analytics-portfolio/blob/a004d273ace9c739818a0e38afd699ccc7d5e5cf/generate_data.py#L33-L37) | 6,500 |
+| [Inventory replenishment risk](projects/06-inventory-risk/) | [Exact CSV](https://github.com/radumrotariu/sql-analytics-portfolio/blob/a004d273ace9c739818a0e38afd699ccc7d5e5cf/projects/06-inventory-risk/data.csv) | [Generator code](https://github.com/radumrotariu/sql-analytics-portfolio/blob/a004d273ace9c739818a0e38afd699ccc7d5e5cf/generate_data.py#L52-L54) | 1,000 |
+| [Subscription cohort retention](projects/10-cohort-retention/) | [Exact CSV](https://github.com/radumrotariu/sql-analytics-portfolio/blob/a004d273ace9c739818a0e38afd699ccc7d5e5cf/projects/10-cohort-retention/data.csv) | [Generator code](https://github.com/radumrotariu/sql-analytics-portfolio/blob/a004d273ace9c739818a0e38afd699ccc7d5e5cf/generate_data.py#L83-L90) | 10,803 |
+
+Each project README contains full provenance, generation assumptions, simulated coverage, the original CSV checksum, and BI-specific input links where applicable.
+
 ## Reproduce the results
 
 ```bash
