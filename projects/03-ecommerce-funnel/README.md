@@ -2,6 +2,18 @@
 
 **SQL · Python** · 6,500 synthetic records
 
+## Dataset source and provenance
+
+- **Source:** Original AI-assisted synthetic dataset generated specifically for this portfolio. No Kaggle, company, government, or other external dataset was downloaded or used.
+- **Exact dataset:** [View the original CSV used in this analysis](https://github.com/radumrotariu/sql-analytics-portfolio/blob/a004d273ace9c739818a0e38afd699ccc7d5e5cf/projects/03-ecommerce-funnel/data.csv) (immutable GitHub commit link); [current repository CSV](data.csv).
+- **Generation code:** [Exact dataset-generation block in `generate_data.py`](https://github.com/radumrotariu/sql-analytics-portfolio/blob/a004d273ace9c739818a0e38afd699ccc7d5e5cf/generate_data.py#L33-L37) (fixed NumPy random seed `42`; pandas CSV export).
+- **Records:** 6,500 data rows, excluding the header.
+- **Simulated coverage:** date: 2024-01-01 to 2024-12-30
+- **How the data was generated:** Simulated website sessions and acquisition channels/devices, then sampled sequential conditional product-view, cart, checkout and purchase events. Each successive stage requires the previous stage.
+- **CSV SHA-256 (original published file):** `36525aa0e22dcf814df999297a101fd0e57b0e392b8e6c04300439bc73dc3b65`.
+
+To regenerate synthetic inputs, run `python generate_data.py` from the repository root after installing the requirements. The immutable CSV link above identifies the exact version used for published results. The dataset represents fictional records, not real-world observations.
+
 ## Business question
 
 Where are customers lost in the online shopping journey?
